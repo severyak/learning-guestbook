@@ -1,0 +1,10 @@
+.idea
+.git
+.env
+.editorconfig
+.DS_Store
+Thumbs.db
+
+/vendor
+/dev
+/logs
