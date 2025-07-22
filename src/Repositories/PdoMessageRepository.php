@@ -6,7 +6,7 @@ use Severyak\LearningGuestbook\Database\ConnectionInterface;
 use Severyak\LearningGuestbook\Entities\Message;
 use Severyak\LearningGuestbook\Interfaces\MessageRepositoryInterface;
 
-class DtoMessageRepository implements MessageRepositoryInterface
+class PdoMessageRepository implements MessageRepositoryInterface
 {
     private ConnectionInterface $connection;
 
