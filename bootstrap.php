@@ -21,4 +21,5 @@ $connection = $connectionFactory->createConnection($config);
 
 $messageMapper = new \Severyak\LearningGuestbook\Mappers\MessageMapper();
 $messageRepository = new \Severyak\LearningGuestbook\Repositories\PdoMessageRepository($connection, $messageMapper);
-$messageController = new \Severyak\LearningGuestbook\Controllers\MessageController($messageRepository);
+$messageBuilder = new \Severyak\LearningGuestbook\Builders\MessageBuilder();
+$messageController = new \Severyak\LearningGuestbook\Controllers\MessageController($messageRepository, $messageBuilder);
