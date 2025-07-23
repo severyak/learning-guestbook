@@ -10,12 +10,14 @@ use Severyak\LearningGuestbook\Interfaces\MessageRepositoryInterface;
 class PdoMessageRepository implements MessageRepositoryInterface
 {
     private ConnectionInterface $connection;
-    private MessageMapperInterface $mapper;
+    private MessageMapperInterface $messageMapper;
 
-    public function __construct(ConnectionInterface $connection, MessageMapperInterface $mapper)
-    {
+    public function __construct(
+        ConnectionInterface $connection,
+        MessageMapperInterface $messageMapper,
+    ) {
         $this->connection = $connection;
-        $this->mapper = $mapper;
+        $this->messageMapper = $messageMapper;
     }
 
     public function save(Message $message): void
@@ -25,15 +27,15 @@ class PdoMessageRepository implements MessageRepositoryInterface
 
     public function findAll(): array
     {
-        $rows = $this->connection->query(
+        $rawRows = $this->connection->query(
         /** @lang MariaDB */
             'SELECT * FROM messages ORDER BY created_at DESC',
         );
 
         /** @var Message[] $entities */
         $entities = [];
-        foreach ($rows as $row) {
-            $entities[] = $this->mapper->fromArray($row);
+        foreach ($rawRows as $row) {
+            $entities[] = $this->messageMapper->fromArray($row);
         }
 
         return $entities;

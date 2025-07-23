@@ -1,9 +1,9 @@
 <?php
-/** @var \Severyak\LearningGuestbook\Entities\Message[] $messages */
-foreach ($messages as $message) {
-    $name = htmlspecialchars($message->name);
-    $text = htmlspecialchars($message->text);
-    $date = htmlspecialchars($message->created_at);
+/** @var \Severyak\LearningGuestbook\Entities\Message[] $messageEntities */
+foreach ($messageEntities as $messageEntity) {
+    $name = htmlspecialchars($messageEntity->name);
+    $text = htmlspecialchars($messageEntity->text);
+    $date = htmlspecialchars($messageEntity->created_at);
 
     echo "<p>$name: $text ($date)</p>";
 }

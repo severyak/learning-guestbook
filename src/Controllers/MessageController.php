@@ -7,16 +7,16 @@ use Severyak\LearningGuestbook\Interfaces\MessageRepositoryInterface;
 
 class MessageController implements MessageControllerInterface
 {
-    private MessageRepositoryInterface $repository;
+    private MessageRepositoryInterface $messageRepository;
 
-    public function __construct(MessageRepositoryInterface $repository)
+    public function __construct(MessageRepositoryInterface $messageRepository)
     {
-        $this->repository = $repository;
+        $this->messageRepository = $messageRepository;
     }
 
     public function listAction(): void
     {
-        $messages = $this->repository->findAll();
+        $messageEntities = $this->messageRepository->findAll();
 
         include __DIR__ . '/../Views/list.php';
     }
