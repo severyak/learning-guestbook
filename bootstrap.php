@@ -32,4 +32,9 @@ $messageListViewModelFacade =
         $messageListViewModelFactory,
     );
 
-$messageController = new \Severyak\LearningGuestbook\Controllers\MessageController($messageListViewModelFacade);
+$pageViewModelFacade =
+    new \Severyak\LearningGuestbook\Facades\PageViewModelFacade(
+        $messageListViewModelFacade,
+    );
+
+$messageController = new \Severyak\LearningGuestbook\Controllers\MessageController($pageViewModelFacade);

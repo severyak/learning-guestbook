@@ -3,18 +3,18 @@
 namespace Severyak\LearningGuestbook\Controllers;
 
 use Severyak\LearningGuestbook\Interfaces\MessageControllerInterface;
-use Severyak\LearningGuestbook\Interfaces\MessageListViewModelFacadeInterface;
+use Severyak\LearningGuestbook\Interfaces\PageViewModelFacadeInterface;
 
 class MessageController implements MessageControllerInterface
 {
     public function __construct(
-        private MessageListViewModelFacadeInterface $messageListViewModelFacade,
+        private PageViewModelFacadeInterface $pageViewModelFacade,
     ) {
     }
 
     public function listAction(): void
     {
-        $viewModel = $this->messageListViewModelFacade->build();
+        $pageViewModel = $this->pageViewModelFacade->buildPage();
         // todo $this->aggregate->buildFor
 
         include __DIR__ . '/../Views/list.php';
