@@ -22,4 +22,14 @@ $connection = $connectionFactory->createConnection($config);
 $messageMapper = new \Severyak\LearningGuestbook\Mappers\MessageMapper();
 $messageRepository = new \Severyak\LearningGuestbook\Repositories\PdoMessageRepository($connection, $messageMapper);
 $messageBuilder = new \Severyak\LearningGuestbook\Builders\MessageBuilder();
-$messageController = new \Severyak\LearningGuestbook\Controllers\MessageController($messageRepository, $messageBuilder);
+
+$messageListViewModelFactory = new \Severyak\LearningGuestbook\Factories\MessageListViewModelFactory();
+
+$messageListViewModelFacade =
+    new \Severyak\LearningGuestbook\Facades\MessageListViewModelFacade(
+        $messageRepository,
+        $messageBuilder,
+        $messageListViewModelFactory,
+    );
+
+$messageController = new \Severyak\LearningGuestbook\Controllers\MessageController($messageListViewModelFacade);

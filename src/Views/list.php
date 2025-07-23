@@ -1,7 +1,7 @@
 <?php
-/** @var \Severyak\LearningGuestbook\Dtos\MessageDto[] $messageDtos */
-foreach ($messageDtos as $messageDto) {
-    echo "<p>$messageDto->name: $messageDto->text ($messageDto->created_at)</p>";
+/** @var \Severyak\LearningGuestbook\ViewModels\MessageListViewModel $viewModel */
+foreach ($viewModel->messages as $message) {
+    echo "<p>$message->name: $message->text ($message->created_at)</p>";
 }
 ?>
 

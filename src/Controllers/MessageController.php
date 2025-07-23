@@ -2,33 +2,20 @@
 
 namespace Severyak\LearningGuestbook\Controllers;
 
-use Severyak\LearningGuestbook\Dtos\MessageDto;
-use Severyak\LearningGuestbook\Interfaces\MessageBuilderInterface;
 use Severyak\LearningGuestbook\Interfaces\MessageControllerInterface;
-use Severyak\LearningGuestbook\Interfaces\MessageRepositoryInterface;
+use Severyak\LearningGuestbook\Interfaces\MessageListViewModelFacadeInterface;
 
 class MessageController implements MessageControllerInterface
 {
-    private MessageRepositoryInterface $messageRepository;
-    private MessageBuilderInterface $messageBuilder;
-
     public function __construct(
-        MessageRepositoryInterface $messageRepository,
-        MessageBuilderInterface $messageBuilder,
+        private MessageListViewModelFacadeInterface $messageListViewModelFacade,
     ) {
-        $this->messageRepository = $messageRepository;
-        $this->messageBuilder = $messageBuilder;
     }
 
     public function listAction(): void
     {
-        $messageEntities = $this->messageRepository->findAll();
-
-        /** @var MessageDto[] $messageDtos */
-        $messageDtos = [];
-        foreach ($messageEntities as $messageEntity) {
-            $messageDtos[] = $this->messageBuilder->build($messageEntity);
-        }
+        $viewModel = $this->messageListViewModelFacade->build();
+        // todo $this->aggregate->buildFor
 
         include __DIR__ . '/../Views/list.php';
     }
